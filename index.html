@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>円空間設計 YUAN DESIGN｜工程週報生成器（空白範本版）</title>
+  <style>
+    :root {
+      --bg-app: #eef1f4;
+      --bg-panel: #ffffff;
+      --header-dark: #1d222b;
+      --accent: #1b365d;
+      --accent-soft: #f2f5f9;
+      --border-strong: #9aa5b1;
+      --border-soft: #d9e2ec;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --text-subtle: #7b8794;
+      --danger: #b42318;
+      --success: #067647;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--header-dark);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .topbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+    }
+
+    .mode-pill {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, .btn-label {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover, .btn-label:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    button:active, .btn-label:active {
+      transform: translateY(1px);
+    }
+
+    button.btn-primary {
+      background: #2b6cb0;
+      border-color: #2b6cb0;
+      color: #fff;
+    }
+
+    button.btn-primary:hover {
+      background: #22568d;
+    }
+
+    button.btn-light {
+      background: #ffffff;
+      color: var(--header-dark);
+      border-color: #ffffff;
+    }
+
+    button.btn-light:hover {
+      background: #e2e8f0;
+    }
+
+    button.btn-danger-outline {
+      background: transparent;
+      border-color: rgba(255, 160, 150, 0.55);
+      color: #ffd5d0;
+    }
+
+    button.btn-danger-outline:hover {
+      background: rgba(180, 35, 24, 0.35);
+    }
+
+    .status-banner {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 12.5px;
+      padding: 6px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      max-width: 1760px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .editor-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+      position: sticky;
+      top: 64px;
+    }
+
+    .section-box {
+      border: 1px solid #d9e2ec;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .section-header {
+      background: #f0f4f8;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #d9e2ec;
+    }
+
+    .section-body {
+      padding: 10px 12px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid #bcccdc;
+      border-radius: 5px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .calc-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      background: var(--accent-soft);
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #c6d8ec;
+    }
+
+    .calc-item {
+      text-align: center;
+    }
+
+    .calc-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .calc-item strong {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .day-card {
+      border: 1px solid #d9e2ec;
+      border-radius: 7px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      background: #fafbfc;
+    }
+
+    .day-card.hidden-day {
+      opacity: 0.65;
+      background: #f1f5f9;
+    }
+
+    .day-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .day-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .day-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .photo-dropzone {
+      border: 1.5px dashed #9fb3c8;
+      border-radius: 6px;
+      padding: 7px;
+      text-align: center;
+      background: #fff;
+      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .photo-dropzone:hover, .photo-dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .photo-thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .thumb-box {
+      position: relative;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f8fafc;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(180, 35, 24, 0.88);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .mini-btn {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 5px;
+      border: 1px solid #bcccdc;
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #f0f4f8;
+    }
+
+    .mini-btn.danger {
+      color: var(--danger);
+      border-color: #fda29b;
+    }
+
+    .mini-btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .approval-item-card {
+      border: 1px solid #d9e2ec;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+
+    .signed-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .unsigned-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #93370d;
+      background: #fffaeb;
+      border: 1px solid #fedf89;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .preview-panel {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .report-sheet {
+      width: 100%;
+      background: #ffffff;
+      color: #1f2933;
+    }
+
+    .hero-header {
+      background: var(--header-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 6px 6px 0 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-brand {
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: #e2e8f0;
+      text-align: right;
+    }
+
+    .primary-info-band {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 14px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+    }
+
+    .primary-case-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .primary-subline {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 2.5px solid var(--accent);
+      border-radius: 4px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .kpi-card .kpi-label {
+      font-size: 10.5px;
+      color: var(--text-subtle);
+      display: block;
+    }
+
+    .kpi-card .kpi-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .secondary-info-band {
+      padding: 10px 16px;
+      border: 1px solid #cbd5e1;
+      border-top: 1px dashed #cbd5e1;
+      border-radius: 0 0 6px 6px;
+      background: #ffffff;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sec-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .sec-people-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .sec-people-line span strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .sec-finance-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+    }
+
+    .fin-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 10px;
+    }
+
+    .fin-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 1px 0;
+      border-bottom: 1px dotted #e2e8f0;
+    }
+
+    .fin-item .fin-k {
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+
+    .fin-item .fin-v {
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    table.sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11.5px;
+      margin-top: 14px;
+    }
+
+    table.sheet-table th,
+    table.sheet-table td {
+      border: 1px solid #9aa5b1;
+      padding: 6px 8px;
+      word-break: break-word;
+    }
+
+    .week-header-row th {
+      background: #edf2f7 !important;
+      color: var(--accent) !important;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 6px;
+      font-size: 12px;
+    }
+
+    .day-row {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .date-col {
+      width: 11%;
+      text-align: center;
+      font-weight: 700;
+      vertical-align: middle !important;
+      color: var(--accent);
+      background: #fafbfd;
+    }
+
+    /* 今日工作重點始終水平與垂直置中 */
+    .work-col {
+      width: 21%;
+      text-align: center !important;
+      vertical-align: middle !important;
+      white-space: pre-line;
+      line-height: 1.5;
+      color: #1f2933;
+    }
+
+    .photo-col {
+      width: 68%;
+      vertical-align: top !important;
+      padding: 7px !important;
+    }
+
+    .photos-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      align-items: center;
+    }
+
+    .photo-slot {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+      height: 128px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .day-note-bar {
+      margin-top: 6px;
+      padding: 5px 8px;
+      background: #f4f6f9;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      font-size: 11px;
+      color: #334e68;
+      white-space: pre-wrap;
+    }
+
+    .approval-section {
+      margin-top: 14px;
+      border: 1px solid #9aa5b1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .approval-section-title {
+      background: var(--header-dark) !important;
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .approval-card-row {
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) 250px;
+      border-top: 1px solid #cbd5e1;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .approval-img-box {
+      border-right: 1px solid #cbd5e1;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 125px;
+      background: #f8fafc;
+    }
+
+    .approval-img-box img {
+      max-width: 100%;
+      max-height: 125px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .approval-desc-box {
+      border-right: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+
+    .approval-sign-box {
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafbfd;
+    }
+
+    .sig-preview-img {
+      max-height: 54px;
+      max-width: 100%;
+      width: auto;
+      object-fit: contain;
+      border-bottom: 1px solid #94a3b8;
+      padding-bottom: 2px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 520px;
+      padding: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    canvas#sigCanvas {
+      width: 100%;
+      height: 180px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .editor-panel {
+        position: static;
+        max-height: none;
+      }
+      .primary-info-band,
+      .sec-finance-grid,
+      .approval-card-row {
+        grid-template-columns: 1fr;
+      }
+      .approval-img-box, .approval-desc-box {
+        border-right: none;
+        border-bottom: 1px solid #cbd5e1;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .topbar,
+      .status-banner,
+      .editor-panel,
+      .preview-toolbar,
+      .no-print {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      .preview-panel {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .photo-slot {
+        height: 112px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-tag">円空間設計 YUAN DESIGN｜工程週報生成器</span>
+      <span class="mode-pill">單一空白範本・固定4欄・直橫不裁切</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="btn-light" onclick="window.print()">列印 / 儲存為 PDF</button>
+      <button type="button" onclick="exportJsonFile()">匯出存檔 (.json)</button>
+      <label class="btn-label" for="jsonImportInput">
+        匯入存檔 (.json)
+        <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" onchange="handleJsonImport(event)" />
+      </label>
+      <button type="button" class="btn-primary" onclick="downloadClientHtml()">下載業主專屬回簽檔 (.html)</button>
+      <button type="button" class="btn-danger-outline" onclick="clearAllBlank()">清空重填</button>
+    </div>
+  </header>
+
+  <div class="status-banner">
+    <span>週五統一整理：依週一～週日分日上傳照片（直橫式皆完整保留、固定 4 欄顯示），業主可直接在週報下方點選回簽，完成後轉存 PDF（列印時請關閉頁首及頁尾）。</span>
+    <span id="autoSaveHint" style="font-weight:700;">空白範本已就緒</span>
+  </div>
+
+  <main class="workspace">
+    <aside class="editor-panel">
+      <div class="section-box">
+        <div class="section-header">一、 案場基本資料與工期</div>
+        <div class="section-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">個案編號</label>
+              <input type="text" id="caseNo" placeholder="例：Y-2617" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">案場名稱</label>
+              <input type="text" id="projectName" placeholder="例：台北_向陽上冠13F_王宅" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">案場地址</label>
+            <input type="text" id="address" placeholder="請輸入施工地址" oninput="onFieldChange()" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">本週一日期（自動推算一～日）</label>
+              <input type="date" id="weekStartDate" onchange="onWeekStartChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">製表日期</label>
+              <input type="date" id="reportDate" onchange="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">開工日</label>
+              <input type="date" id="startDate" onchange="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">合約交屋日</label>
+              <input type="date" id="completionDate" onchange="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="calc-strip">
+            <div class="calc-item">
+              <span>合約天數</span>
+              <strong id="calcContractDays">—</strong>
+            </div>
+            <div class="calc-item">
+              <span>目前施工天數</span>
+              <strong id="calcElapsedDays">—</strong>
+            </div>
+            <div class="calc-item">
+              <span>剩餘天數</span>
+              <strong id="calcRemainingDays">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">二、 人員、請款與追加減紀錄</div>
+        <div class="section-body">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">業主名稱</label>
+              <input type="text" id="clientName" placeholder="例：王先生／王太太" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">業主聯絡方式</label>
+              <input type="text" id="clientContact" placeholder="例：LINE / 電話" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">填表人</label>
+              <input type="text" id="reporter" placeholder="請輸入填表人" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">設計師</label>
+              <input type="text" id="designer" placeholder="請輸入設計師" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">監工</label>
+              <input type="text" id="supervisor" placeholder="請輸入監工" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">監工手機</label>
+              <input type="text" id="supervisorPhone" placeholder="請輸入手機號碼" oninput="onFieldChange()" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">第一期簽約款（請款日期／金額）</label>
+            <input type="text" id="pay1" placeholder="" oninput="onFieldChange()" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">第二期開工款（請款日期／金額）</label>
+            <input type="text" id="pay2" placeholder="" oninput="onFieldChange()" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">第三期款項（請款日期／金額）</label>
+            <input type="text" id="pay3" placeholder="" oninput="onFieldChange()" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">第四期款項（請款日期／金額）</label>
+            <input type="text" id="pay4" placeholder="" oninput="onFieldChange()" />
+          </div>
+          <div class="form-group">
+            <label class="field-label">第五期款項（請款日期／金額）</label>
+            <input type="text" id="pay5" placeholder="" oninput="onFieldChange()" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">第一期追加減</label>
+              <input type="text" id="change1" placeholder="" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">第二期追加減</label>
+              <input type="text" id="change2" placeholder="" oninput="onFieldChange()" />
+            </div>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="field-label">第三期追加減</label>
+              <input type="text" id="change3" placeholder="" oninput="onFieldChange()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">尾款追加減</label>
+              <input type="text" id="changeFinal" placeholder="" oninput="onFieldChange()" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <span>三、 週一至週日施工紀錄（每日 4～6 張）</span>
+        </div>
+        <div class="section-body" id="daysEditorContainer"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <span>四、 業主確認事項與電子回簽</span>
+          <button type="button" class="mini-btn primary" onclick="addApprovalItem()">+ 新增確認項目</button>
+        </div>
+        <div class="section-body">
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+            新增確認項目後，業主可在右側週報預覽區直接點選簽名，不需另外下載檔案。
+          </div>
+          <div id="approvalsEditorContainer"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="preview-panel">
+      <div class="preview-toolbar">
+        <span><strong>即時週報預覽</strong>（今日工作重點始終置中・固定 4 欄照片・列印時請取消勾選「頁首及頁尾」）</span>
+        <button type="button" class="mini-btn primary no-print" onclick="addApprovalItem()">+ 新增待業主回簽項目</button>
+      </div>
+
+      <div class="report-sheet" id="reportSheet">
+        <div class="hero-header">
+          <div>
+            <span class="hero-brand">YUAN DESIGN・CONSTRUCTION WEEKLY REPORT</span>
+            <div class="hero-title" id="viewBannerTitle">円空間設計 工程週報表</div>
+          </div>
+          <div class="hero-meta" id="viewReportDate">製表日期：</div>
+        </div>
+
+        <div class="primary-info-band">
+          <div>
+            <div class="primary-case-title" id="viewPrimaryCase">待填寫案場名稱</div>
+            <div class="primary-subline"><strong>施工地址：</strong><span id="viewAddress">—</span></div>
+            <div class="primary-subline">
+              <strong>業主：</strong><span id="viewClientName">—</span>
+              <span style="margin-left:12px;"><strong>聯繫方式：</strong><span id="viewClientContact">—</span></span>
+            </div>
+            <div class="primary-subline">
+              <strong>開工日：</strong><span id="viewStartDate">—</span>
+              <span style="margin-left:12px;"><strong>合約交屋日：</strong><span id="viewCompletionDate">—</span></span>
+            </div>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <span class="kpi-label">合約天數</span>
+              <span class="kpi-val" id="viewContractDays">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">目前施工</span>
+              <span class="kpi-val" id="viewElapsedDays">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">剩餘天數</span>
+              <span class="kpi-val" id="viewRemainingDays">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="secondary-info-band">
+          <div class="sec-group-title">專案窗口與帳務明細（次要資訊）</div>
+          <div class="sec-people-line">
+            <span><strong>案號：</strong><span id="viewCaseNo">—</span></span>
+            <span><strong>填表人：</strong><span id="viewReporter">—</span></span>
+            <span><strong>設計師：</strong><span id="viewDesigner">—</span></span>
+            <span><strong>監工／電話：</strong><span id="viewSupervisorInfo">—</span></span>
+          </div>
+
+          <div class="sec-finance-grid">
+            <div>
+              <div style="font-size:10.5px; font-weight:600; color:#475569; margin-bottom:3px;">階段請款進度</div>
+              <div class="fin-list">
+                <div class="fin-item"><span class="fin-k">第一期簽約</span><span class="fin-v" id="viewPay1">—</span></div>
+                <div class="fin-item"><span class="fin-k">第二期開工</span><span class="fin-v" id="viewPay2">—</span></div>
+                <div class="fin-item"><span class="fin-k">第三期款項</span><span class="fin-v" id="viewPay3">—</span></div>
+                <div class="fin-item"><span class="fin-k">第四期款項</span><span class="fin-v" id="viewPay4">—</span></div>
+                <div class="fin-item" style="grid-column: span 2;"><span class="fin-k">第五期款項</span><span class="fin-v" id="viewPay5">—</span></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size:10.5px; font-weight:600; color:#475569; margin-bottom:3px;">追加減紀錄</div>
+              <div class="fin-list">
+                <div class="fin-item"><span class="fin-k">第一期追減</span><span class="fin-v" id="viewChange1">—</span></div>
+                <div class="fin-item"><span class="fin-k">第二期追減</span><span class="fin-v" id="viewChange2">—</span></div>
+                <div class="fin-item"><span class="fin-k">第三期追減</span><span class="fin-v" id="viewChange3">—</span></div>
+                <div class="fin-item"><span class="fin-k">尾款追減</span><span class="fin-v" id="viewChangeFinal">—</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <table class="sheet-table">
+          <thead>
+            <tr class="week-header-row">
+              <th style="width:11%;">日期</th>
+              <th style="width:21%;">今日工作重點</th>
+              <th style="width:68%;">施工照片紀錄（固定 4 欄・直橫式完整呈現）與備註</th>
+            </tr>
+          </thead>
+          <tbody id="viewDaysTbody"></tbody>
+        </table>
+
+        <div class="approval-section" id="viewApprovalSection" style="display:none;">
+          <div class="approval-section-title">
+            <span>業主確認事項與電子回簽</span>
+            <span style="font-size:11px; font-weight:400;">業主可直接點選右側「立即簽名」完成回簽</span>
+          </div>
+          <div id="viewApprovalsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="sigModal">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>業主電子回簽與確認日期</span>
+        <button type="button" class="mini-btn" onclick="closeSigModal()">✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label class="field-label">回簽業主／確認人姓名</label>
+          <input type="text" id="sigSignerName" placeholder="請輸入業主姓名" />
+        </div>
+        <div class="form-group">
+          <label class="field-label">電子回簽日期</label>
+          <input type="date" id="sigDateInput" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:6px;">
+        <label class="field-label">手寫簽名板（支援滑鼠或手機觸控簽名）</label>
+        <canvas id="sigCanvas" width="480" height="180"></canvas>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="mini-btn" onclick="clearSignatureCanvas()">清除重簽</button>
+        <button type="button" class="mini-btn" onclick="closeSigModal()">取消</button>
+        <button type="button" class="mini-btn primary" onclick="confirmSignature()">確認回簽並帶入日期</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "yuan_design_weekly_report_blank_v3";
+    const WEEKDAY_NAMES = ["週一", "週二", "週三", "週四", "週五", "週六", "週日"];
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMondayOfCurrentWeekISO() {
+      const now = new Date();
+      const day = now.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+      const y = mon.getFullYear();
+      const m = String(mon.getMonth() + 1).padStart(2, "0");
+      const d = String(mon.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToISO(isoStr, daysToAdd) {
+      if (!isoStr) return "";
+      const parts = isoStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return "";
+      const dt = new Date(parts[0], parts[1] - 1, parts[2] + daysToAdd);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateSlashWithWeek(isoStr, fallbackWeekName) {
+      if (!isoStr) return fallbackWeekName || "";
+      const parts = isoStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return fallbackWeekName || "";
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      const wk = WEEKDAY_NAMES[(dt.getDay() + 6) % 7];
+      return `${y}/${m}/${d}/${wk}`;
+    }
+
+    function formatDateDot(isoStr) {
+      if (!isoStr) return "";
+      return isoStr.replaceAll("-", "/");
+    }
+
+    function parseLocalDate(isoStr) {
+      if (!isoStr) return null;
+      const parts = isoStr.split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function diffDays(startIso, endIso) {
+      const s = parseLocalDate(startIso);
+      const e = parseLocalDate(endIso);
+      if (!s || !e) return null;
+      const msPerDay = 1000 * 60 * 60 * 24;
+      return Math.round((e.getTime() - s.getTime()) / msPerDay);
+    }
+
+    function createBlankState() {
+      const monday = getMondayOfCurrentWeekISO();
+      const today = getTodayISO();
+      return {
+        caseNo: "",
+        projectName: "",
+        address: "",
+        weekStartDate: monday,
+        reportDate: today,
+        startDate: "",
+        completionDate: "",
+        clientName: "",
+        clientContact: "",
+        reporter: "",
+        designer: "",
+        supervisor: "",
+        supervisorPhone: "",
+        pay1: "",
+        pay2: "",
+        pay3: "",
+        pay4: "",
+        pay5: "",
+        change1: "",
+        change2: "",
+        change3: "",
+        changeFinal: "",
+        days: WEEKDAY_NAMES.map((wk, idx) => ({
+          dayIndex: idx,
+          weekLabel: wk,
+          date: addDaysToISO(monday, idx),
+          visible: idx < 5,
+          workItems: "",
+          note: "",
+          photos: []
+        })),
+        approvals: []
+      };
+    }
+
+    let state = createBlankState();
+    let activeSigTargetId = null;
+    let isDrawing = false;
+    let hasSignedStroke = false;
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const hint = document.getElementById("autoSaveHint");
+        if (hint) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          hint.textContent = `已自動暫存（${hh}:${mm}:${ss}）`;
+        }
+      } catch (e) {
+        console.warn("LocalStorage save failed:", e);
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length === 7) {
+          state = Object.assign(createBlankState(), parsed);
+        }
+      } catch (e) {
+        console.warn("LocalStorage load failed:", e);
+      }
+    }
+
+    function clearAllBlank() {
+      if (!confirm("確定要清空目前所有填寫內容、照片與回簽紀錄，回到空白範本嗎？")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createBlankState();
+      syncInputsFromState();
+      renderAll();
+      document.getElementById("autoSaveHint").textContent = "已清空為空白範本";
+    }
+
+    function syncInputsFromState() {
+      const fields = [
+        "caseNo", "projectName", "address", "weekStartDate", "reportDate",
+        "startDate", "completionDate", "clientName", "clientContact",
+        "reporter", "designer", "supervisor", "supervisorPhone",
+        "pay1", "pay2", "pay3", "pay4", "pay5",
+        "change1", "change2", "change3", "changeFinal"
+      ];
+      fields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = state[id] || "";
+      });
+    }
+
+    function onFieldChange() {
+      const fields = [
+        "caseNo", "projectName", "address", "weekStartDate", "reportDate",
+        "startDate", "completionDate", "clientName", "clientContact",
+        "reporter", "designer", "supervisor", "supervisorPhone",
+        "pay1", "pay2", "pay3", "pay4", "pay5",
+        "change1", "change2", "change3", "changeFinal"
+      ];
+      fields.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) state[id] = el.value;
+      });
+      saveLocalState();
+      renderPreview();
+    }
+
+    function onWeekStartChange() {
+      const monInput = document.getElementById("weekStartDate");
+      state.weekStartDate = monInput.value;
+      if (state.weekStartDate) {
+        state.days.forEach((d, idx) => {
+          d.date = addDaysToISO(state.weekStartDate, idx);
+        });
+      }
+      saveLocalState();
+      renderDaysEditor();
+      renderPreview();
+    }
+
+    function compressImageFile(file, maxEdge = 1400, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxEdge || h > maxEdge) {
+              if (w >= h) {
+                h = Math.round((h * maxEdge) / w);
+                w = maxEdge;
+              } else {
+                w = Math.round((w * maxEdge) / h);
+                h = maxEdge;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleDayPhotosUpload(dayIdx, fileList) {
+      if (!fileList || !fileList.length) return;
+      const dayObj = state.days[dayIdx];
+      if (!dayObj) return;
+
+      for (const file of Array.from(fileList)) {
+        if (!file.type.startsWith("image/")) continue;
+        const dataUrl = await compressImageFile(file);
+        dayObj.photos.push({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          dataUrl
+        });
+      }
+      dayObj.visible = true;
+      saveLocalState();
+      renderDaysEditor();
+      renderPreview();
+    }
+
+    function removeDayPhoto(dayIdx, photoId) {
+      const dayObj = state.days[dayIdx];
+      if (!dayObj) return;
+      dayObj.photos = dayObj.photos.filter((p) => p.id !== photoId);
+      saveLocalState();
+      renderDaysEditor();
+      renderPreview();
+    }
+
+    function toggleDayVisible(dayIdx, checked) {
+      state.days[dayIdx].visible = checked;
+      saveLocalState();
+      renderDaysEditor();
+      renderPreview();
+    }
+
+    function onDayFieldInput(dayIdx, field, val) {
+      state.days[dayIdx][field] = val;
+      saveLocalState();
+      renderPreview();
+    }
+
+    function renderDaysEditor() {
+      const container = document.getElementById("daysEditorContainer");
+      if (!container) return;
+      container.innerHTML = "";
+
+      state.days.forEach((day, idx) => {
+        const card = document.createElement("div");
+        card.className = `day-card ${day.visible ? "" : "hidden-day"}`;
+        const dateDisp = formatDateSlashWithWeek(day.date, day.weekLabel);
+
+        const thumbsHtml = day.photos.map((p) => `
+          <div class="thumb-box">
+            <img src="${p.dataUrl}" alt="${dateDisp} 照片" />
+            <button type="button" class="thumb-del" title="移除照片" onclick="removeDayPhoto(${idx}, '${p.id}')">×</button>
+          </div>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="day-card-top">
+            <span class="day-title">${dateDisp}（已選 ${day.photos.length} 張）</span>
+            <label class="day-toggle">
+              <input type="checkbox" ${day.visible ? "checked" : ""} onchange="toggleDayVisible(${idx}, this.checked)" />
+              顯示於週報
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">日期（年/月/日）</label>
+            <input type="date" value="${day.date || ""}" onchange="onDayFieldInput(${idx}, 'date', this.value); renderDaysEditor();" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">今日工作重點（預覽自動置中）</label>
+            <textarea placeholder="例：1. 保護工程：電梯與走道保護&#10;2. 水電工程：配管確認" oninput="onDayFieldInput(${idx}, 'workItems', this.value)">${escapeHtml(day.workItems || "")}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">備註（顯示於照片下方）</label>
+            <input type="text" placeholder="例：施工照片註記／現場狀況說明" value="${escapeAttr(day.note || "")}" oninput="onDayFieldInput(${idx}, 'note', this.value)" />
+          </div>
+
+          <div class="photo-dropzone" id="dropzone-${idx}" onclick="document.getElementById('fileInput-${idx}').click()">
+            點擊或拖曳上傳 ${day.weekLabel} 照片（直橫式皆可・固定 4 欄顯示）
+            <input type="file" id="fileInput-${idx}" accept="image/*" multiple style="display:none" onchange="handleDayPhotosUpload(${idx}, this.files)" />
+          </div>
+
+          ${thumbsHtml ? `<div class="photo-thumbs">${thumbsHtml}</div>` : ""}
+        `;
+
+        container.appendChild(card);
+
+        const dz = card.querySelector(`#dropzone-${idx}`);
+        dz.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dz.classList.add("dragover");
+        });
+        dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+        dz.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          handleDayPhotosUpload(idx, e.dataTransfer.files);
+        });
+      });
+    }
+
+    function addApprovalItem() {
+      state.approvals.push({
+        id: `appr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title: "",
+        detail: "",
+        imageDataUrl: "",
+        confirmed: false,
+        signerName: state.clientName || "",
+        signedDate: getTodayISO(),
+        signatureDataUrl: ""
+      });
+      saveLocalState();
+      renderApprovalsEditor();
+      renderPreview();
+    }
+
+    function removeApprovalItem(id) {
+      state.approvals = state.approvals.filter((a) => a.id !== id);
+      saveLocalState();
+      renderApprovalsEditor();
+      renderPreview();
+    }
+
+    function onApprovalFieldInput(id, field, val) {
+      const item = state.approvals.find((a) => a.id === id);
+      if (!item) return;
+      item[field] = val;
+      saveLocalState();
+      renderPreview();
+    }
+
+    async function handleApprovalImageUpload(id, file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const item = state.approvals.find((a) => a.id === id);
+      if (!item) return;
+      item.imageDataUrl = await compressImageFile(file, 1300, 0.84);
+      saveLocalState();
+      renderApprovalsEditor();
+      renderPreview();
+    }
+
+    function renderApprovalsEditor() {
+      const container = document.getElementById("approvalsEditorContainer");
+      if (!container) return;
+
+      if (!state.approvals.length) {
+        container.innerHTML = `<div style="font-size:12px; color:#64748b; text-align:center; padding:8px;">目前無業主確認項目（可點選「+ 新增確認項目」，讓業主直接在週報下方簽名）</div>`;
+        return;
+      }
+
+      container.innerHTML = state.approvals.map((item, idx) => `
+        <div class="approval-item-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:12px; color:var(--accent);">確認項目 #${idx + 1}</strong>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="${item.confirmed ? "signed-badge" : "unsigned-badge"}">
+                ${item.confirmed ? "已回簽" : "待回簽"}
+              </span>
+              <button type="button" class="mini-btn danger" onclick="removeApprovalItem('${item.id}')">刪除</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">確認項目名稱</label>
+            <input type="text" placeholder="例：主臥衣櫃尺寸／五金開向確認" value="${escapeAttr(item.title || "")}" oninput="onApprovalFieldInput('${item.id}', 'title', this.value)" />
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">說明／需確認細節</label>
+            <textarea placeholder="請輸入需請業主確認的重點說明" oninput="onApprovalFieldInput('${item.id}', 'detail', this.value)">${escapeHtml(item.detail || "")}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label">上傳確認項目圖片／圖說</label>
+            <input type="file" accept="image/*" onchange="handleApprovalImageUpload('${item.id}', this.files[0])" />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px;">
+            <button type="button" class="mini-btn primary" onclick="openSigModal('${item.id}')">立即電子回簽</button>
+            ${item.confirmed ? `<span style="font-size:11.5px; color:var(--success);">簽署人：${escapeHtml(item.signerName || "業主")}（${escapeHtml(item.signedDate || "")}）</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function initCanvasEvents() {
+      const canvas = document.getElementById("sigCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#111827";
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        hasSignedStroke = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        isDrawing = false;
+      }
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", moveDraw);
+      window.addEventListener("mouseup", endDraw);
+
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", moveDraw, { passive: false });
+      window.addEventListener("touchend", endDraw);
+    }
+
+    function openSigModal(id) {
+      const item = state.approvals.find((a) => a.id === id);
+      if (!item) return;
+      activeSigTargetId = id;
+
+      document.getElementById("sigSignerName").value = item.signerName || state.clientName || "";
+      document.getElementById("sigDateInput").value = item.signedDate || getTodayISO();
+
+      const canvas = document.getElementById("sigCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSignedStroke = false;
+
+      if (item.signatureDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          hasSignedStroke = true;
+        };
+        img.src = item.signatureDataUrl;
+      }
+
+      document.getElementById("sigModal").classList.add("open");
+    }
+
+    function closeSigModal() {
+      activeSigTargetId = null;
+      document.getElementById("sigModal").classList.remove("open");
+    }
+
+    function clearSignatureCanvas() {
+      const canvas = document.getElementById("sigCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSignedStroke = false;
+    }
+
+    function confirmSignature() {
+      if (!activeSigTargetId) return;
+      const item = state.approvals.find((a) => a.id === activeSigTargetId);
+      if (!item) return;
+
+      const signerName = document.getElementById("sigSignerName").value.trim();
+      const signedDate = document.getElementById("sigDateInput").value;
+      const canvas = document.getElementById("sigCanvas");
+
+      if (!hasSignedStroke) {
+        alert("請先於簽名板上簽名後再確認。");
+        return;
+      }
+
+      item.signerName = signerName || "業主";
+      item.signedDate = signedDate || getTodayISO();
+      item.signatureDataUrl = canvas.toDataURL("image/png");
+      item.confirmed = true;
+
+      saveLocalState();
+      closeSigModal();
+      renderApprovalsEditor();
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const casePart = state.caseNo ? `${state.caseNo} ` : "";
+      const projPart = state.projectName ? state.projectName : "工程週報表";
+      document.getElementById("viewBannerTitle").textContent = `円空間設計 ${casePart}${projPart}`;
+      document.getElementById("viewPrimaryCase").textContent = `${casePart}${state.projectName || "尚未填寫案場名稱"}`;
+      document.getElementById("viewReportDate").textContent = state.reportDate
+        ? `製表日期：${formatDateDot(state.reportDate)}`
+        : "製表日期：";
+
+      document.getElementById("viewAddress").textContent = state.address || "—";
+      document.getElementById("viewStartDate").textContent = formatDateDot(state.startDate) || "—";
+      document.getElementById("viewCompletionDate").textContent = formatDateDot(state.completionDate) || "—";
+      document.getElementById("viewClientName").textContent = state.clientName || "—";
+      document.getElementById("viewClientContact").textContent = state.clientContact || "—";
+      document.getElementById("viewCaseNo").textContent = state.caseNo || "—";
+      document.getElementById("viewReporter").textContent = state.reporter || "—";
+      document.getElementById("viewDesigner").textContent = state.designer || "—";
+
+      const supText = [state.supervisor, state.supervisorPhone].filter(Boolean).join(" / ");
+      document.getElementById("viewSupervisorInfo").textContent = supText || "—";
+
+      document.getElementById("viewPay1").textContent = state.pay1 || "—";
+      document.getElementById("viewPay2").textContent = state.pay2 || "—";
+      document.getElementById("viewPay3").textContent = state.pay3 || "—";
+      document.getElementById("viewPay4").textContent = state.pay4 || "—";
+      document.getElementById("viewPay5").textContent = state.pay5 || "—";
+
+      document.getElementById("viewChange1").textContent = state.change1 || "—";
+      document.getElementById("viewChange2").textContent = state.change2 || "—";
+      document.getElementById("viewChange3").textContent = state.change3 || "—";
+      document.getElementById("viewChangeFinal").textContent = state.changeFinal || "—";
+
+      const contractD = diffDays(state.startDate, state.completionDate);
+      const elapsedD = diffDays(state.startDate, state.reportDate);
+      const remainingD = diffDays(state.reportDate, state.completionDate);
+
+      const contractStr = contractD !== null ? `${contractD} 天` : "—";
+      const elapsedStr = elapsedD !== null ? `${Math.max(0, elapsedD)} 天` : "—";
+      const remainingStr = remainingD !== null ? `${remainingD} 天` : "—";
+
+      document.getElementById("calcContractDays").textContent = contractStr;
+      document.getElementById("calcElapsedDays").textContent = elapsedStr;
+      document.getElementById("calcRemainingDays").textContent = remainingStr;
+
+      document.getElementById("viewContractDays").textContent = contractStr;
+      document.getElementById("viewElapsedDays").textContent = elapsedStr;
+      document.getElementById("viewRemainingDays").textContent = remainingStr;
+
+      const tbody = document.getElementById("viewDaysTbody");
+      const visibleDays = state.days.filter((d) => d.visible);
+
+      if (!visibleDays.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:18px; color:#64748b;">目前未勾選任何顯示日期</td></tr>`;
+      } else {
+        tbody.innerHTML = visibleDays.map((day) => {
+          const dateLabel = formatDateSlashWithWeek(day.date, day.weekLabel);
+          const slots = day.photos.map((p, idx) => `
+            <div class="photo-slot">
+              <img src="${p.dataUrl}" alt="${dateLabel} 第${idx + 1}張" />
+            </div>
+          `).join("");
+
+          const noteBlock = day.note
+            ? `<div class="day-note-bar">※ 施工照片註記：${escapeHtml(day.note)}</div>`
+            : "";
+
+          return `
+            <tr class="day-row">
+              <td class="date-col">${escapeHtml(dateLabel)}</td>
+              <td class="work-col">${escapeHtml(day.workItems || "")}</td>
+              <td class="photo-col">
+                ${slots ? `<div class="photos-grid-4">${slots}</div>` : `<div style="font-size:11px; color:#94a3b8; padding:8px;">尚未上傳照片</div>`}
+                ${noteBlock}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const apprSection = document.getElementById("viewApprovalSection");
+      const apprList = document.getElementById("viewApprovalsList");
+      if (!state.approvals.length) {
+        apprSection.style.display = "none";
+        apprList.innerHTML = "";
+      } else {
+        apprSection.style.display = "block";
+        apprList.innerHTML = state.approvals.map((item, idx) => `
+          <div class="approval-card-row">
+            <div class="approval-img-box">
+              ${item.imageDataUrl
+                ? `<img src="${item.imageDataUrl}" alt="確認項目圖片" />`
+                : `<span style="font-size:11px; color:#94a3b8;">無附圖</span>`}
+            </div>
+            <div class="approval-desc-box">
+              <div style="font-weight:700; margin-bottom:4px;">${idx + 1}. ${escapeHtml(item.title || "未填寫項目名稱")}</div>
+              <div style="white-space:pre-line; color:#334155;">${escapeHtml(item.detail || "")}</div>
+            </div>
+            <div class="approval-sign-box">
+              <div>
+                <div style="font-size:11px; color:#475569; margin-bottom:4px;">
+                  狀態：${item.confirmed ? `<strong style="color:#067647;">已電子回簽</strong>` : `<strong style="color:#b42318;">待業主回簽</strong>`}
+                </div>
+                ${item.signatureDataUrl
+                  ? `<img class="sig-preview-img" src="${item.signatureDataUrl}" alt="電子簽名" />`
+                  : `<div style="height:54px; border-bottom:1px dashed #94a3b8; display:flex; align-items:center; justify-content:center; font-size:11px; color:#94a3b8;">尚未簽名</div>`}
+              </div>
+              <div style="font-size:11px; color:#1f2933; margin-top:6px;">
+                <div>簽署人：${escapeHtml(item.signerName || "＿＿＿＿")}</div>
+                <div>日期：${escapeHtml(item.signedDate ? formatDateDot(item.signedDate) : "＿＿＿＿/＿＿/＿＿")}</div>
+              </div>
+              <button type="button" class="mini-btn primary no-print" style="margin-top:6px; width:100%; justify-content:center;" onclick="openSigModal('${item.id}')">
+                ${item.confirmed ? "重新簽名／改日期" : "立即簽名／確認日期"}
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    function exportJsonFile() {
+      const safeCase = (state.caseNo || "空白範本").replace(/[\\/:*?"<>|]/g, "_");
+      const safeProj = (state.projectName || "工程週報").replace(/[\\/:*?"<>|]/g, "_");
+      const datePart = state.reportDate || getTodayISO();
+      const filename = `${safeCase}_${safeProj}_週報存檔_${datePart}.json`;
+
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function handleJsonImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.days) || imported.days.length !== 7) {
+            alert("存檔格式不符，請選擇正確的工程週報 .json 檔。");
+            return;
+          }
+          state = Object.assign(createBlankState(), imported);
+          saveLocalState();
+          syncInputsFromState();
+          renderAll();
+          alert("已成功匯入存檔內容！");
+        } catch (err) {
+          alert("讀取存檔失敗，請確認檔案是否完整。");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function downloadClientHtml() {
+      const safeCase = (state.caseNo || "案場").replace(/[\\/:*?"<>|]/g, "_");
+      const safeProj = (state.projectName || "工程週報").replace(/[\\/:*?"<>|]/g, "_");
+      const filename = `${safeCase}_${safeProj}_業主回簽版.html`;
+
+      const payload = JSON.stringify(state).replace(/</g, "\\u003c");
+      const clientDoc = `<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>円空間設計｜業主週報檢視與回簽</title>
+<style>
+  body { margin:0; padding:16px; font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; background:#eef1f4; color:#1f2933; }
+  .wrap { max-width:1180px; margin:0 auto; background:#fff; padding:18px; border:1px solid #cbd2d9; border-radius:10px; }
+  .bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid #e2e8f0; }
+  button { padding:7px 12px; border-radius:6px; border:1px solid #1b365d; background:#1b365d; color:#fff; font-weight:700; cursor:pointer; }
+  button.sec { background:#fff; color:#1f2933; border-color:#cbd5e1; }
+  .hero-header { background:#1d222b; color:#fff; padding:12px 16px; border-radius:6px 6px 0 0; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; }
+  .primary-info-band { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; padding:12px 16px; background:#f8fafc; border:1px solid #cbd5e1; border-top:none; }
+  .kpi-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .kpi-card { background:#fff; border:1px solid #cbd5e1; border-top:2.5px solid #1b365d; border-radius:4px; padding:6px 8px; text-align:center; }
+  .secondary-info-band { padding:10px 16px; border:1px solid #cbd5e1; border-top:1px dashed #cbd5e1; border-radius:0 0 6px 6px; font-size:11px; color:#52606d; }
+  table.sheet-table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:11.5px; margin-top:14px; }
+  table.sheet-table th, table.sheet-table td { border:1px solid #9aa5b1; padding:6px 8px; word-break:break-word; }
+  .week-header-row th { background:#edf2f7 !important; color:#1b365d !important; font-weight:700; text-align:center; }
+  .day-row { break-inside:avoid; page-break-inside:avoid; }
+  .date-col { width:11%; text-align:center; font-weight:700; color:#1b365d; background:#fafbfd; }
+  .work-col { width:21%; text-align:center !important; vertical-align:middle !important; white-space:pre-line; line-height:1.5; }
+  .photo-col { width:68%; vertical-align:top !important; padding:7px !important; }
+  .photos-grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; align-items:center; }
+  .photo-slot { border:1px solid #cbd5e1; border-radius:4px; height:124px; padding:3px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f8fafc; }
+  .photo-slot img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; }
+  .day-note-bar { margin-top:6px; padding:5px 8px; background:#f4f6f9; border-left:3px solid #1b365d; font-size:11px; white-space:pre-wrap; }
+  .approval-section { margin-top:14px; border:1px solid #9aa5b1; border-radius:6px; overflow:hidden; break-inside:avoid; page-break-inside:avoid; }
+  .approval-section-title { background:#1d222b !important; color:#fff !important; font-weight:700; font-size:12.5px; padding:7px 12px; }
+  .approval-card-row { display:grid; grid-template-columns:185px minmax(0,1fr) 235px; border-top:1px solid #cbd5e1; }
+  .approval-img-box { border-right:1px solid #cbd5e1; padding:8px; display:flex; align-items:center; justify-content:center; min-height:120px; background:#f8fafc; }
+  .approval-img-box img { max-width:100%; max-height:120px; width:auto; height:auto; object-fit:contain; }
+  .approval-desc-box { border-right:1px solid #cbd5e1; padding:8px 10px; font-size:11.5px; }
+  .approval-sign-box { padding:8px 10px; display:flex; flex-direction:column; justify-content:space-between; }
+  .sig-preview-img { max-height:54px; max-width:100%; object-fit:contain; border-bottom:1px solid #94a3b8; }
+  .modal { position:fixed; inset:0; background:rgba(15,23,42,0.55); display:none; align-items:center; justify-content:center; padding:16px; }
+  .modal.open { display:flex; }
+  .modal-box { background:#fff; padding:16px; border-radius:10px; width:100%; max-width:500px; }
+  canvas { width:100%; height:170px; border:1.5px solid #94a3b8; border-radius:6px; touch-action:none; }
+  @media print {
+    @page { size:A4 landscape; margin:8mm; }
+    body { background:#fff !important; padding:0 !important; -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    .wrap { border:none !important; padding:0 !important; }
+    .bar, .no-print { display:none !important; }
+    .photo-slot { height:112px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <strong>円空間設計 YUAN DESIGN｜工程週報與業主確認回簽</strong>
+    <div style="display:flex; gap:8px;">
+      <button type="button" onclick="window.print()">列印 / 儲存為 PDF</button>
+      <button type="button" class="sec" onclick="saveSignedHtml()">下載已回簽檔案 (.html)</button>
+    </div>
+  </div>
+  <div id="app"></div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 10px;">業主電子回簽與日期</h3>
+    <div style="margin-bottom:8px;">
+      <label style="font-size:12px; display:block;">確認人姓名</label>
+      <input type="text" id="mName" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px;" />
+    </div>
+    <div style="margin-bottom:8px;">
+      <label style="font-size:12px; display:block;">簽署日期</label>
+      <input type="date" id="mDate" style="width:100%; padding:6px; border:1px solid #cbd5e1; border-radius:4px;" />
+    </div>
+    <label style="font-size:12px; display:block; margin-bottom:4px;">手寫簽名</label>
+    <canvas id="pad" width="460" height="170"></canvas>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+      <button type="button" class="sec" onclick="clearPad()">清除</button>
+      <button type="button" class="sec" onclick="closeM()">取消</button>
+      <button type="button" onclick="saveM()">確認回簽</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let data = ${payload};
+let curId = null, drawing = false, stroked = false;
+const WK = ["週一","週二","週三","週四","週五","週六","週日"];
+function fmtSlashWk(iso, fb) {
+  if (!iso) return fb || "";
+  const p = iso.split("-").map(Number);
+  if (p.length !== 3 || p.some(isNaN)) return fb || "";
+  const dt = new Date(p[0], p[1]-1, p[2]);
+  return dt.getFullYear()+"/"+String(dt.getMonth()+1).padStart(2,"0")+"/"+String(dt.getDate()).padStart(2,"0")+"/"+WK[(dt.getDay()+6)%7];
+}
+function fmtDot(iso) { return iso ? iso.replaceAll("-","/") : ""; }
+function diffD(a, b) {
+  if (!a || !b) return null;
+  const pa = a.split("-").map(Number), pb = b.split("-").map(Number);
+  return Math.round((new Date(pb[0],pb[1]-1,pb[2]) - new Date(pa[0],pa[1]-1,pa[2])) / 86400000);
+}
+function esc(s) { return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function render() {
+  const cD = diffD(data.startDate, data.completionDate);
+  const eD = diffD(data.startDate, data.reportDate);
+  const rD = diffD(data.reportDate, data.completionDate);
+  const sup = [data.supervisor, data.supervisorPhone].filter(Boolean).join(" / ");
+  const vis = (data.days||[]).filter(d => d.visible);
+  const titleStr = (data.caseNo ? data.caseNo + " " : "") + (data.projectName || "工程週報表");
+
+  const daysHtml = vis.map(d => {
+    const lbl = fmtSlashWk(d.date, d.weekLabel);
+    const imgs = (d.photos||[]).map(p => '<div class="photo-slot"><img src="'+p.dataUrl+'" /></div>').join("");
+    const note = d.note ? '<div class="day-note-bar">※ 施工照片註記：'+esc(d.note)+'</div>' : "";
+    return '<tr class="day-row"><td class="date-col">'+esc(lbl)+'</td><td class="work-col">'+esc(d.workItems)+'</td><td class="photo-col">'+(imgs ? '<div class="photos-grid-4">'+imgs+'</div>' : '')+note+'</td></tr>';
+  }).join("");
+
+  let apprHtml = "";
+  if (data.approvals && data.approvals.length) {
+    apprHtml = '<div class="approval-section"><div class="approval-section-title">業主確認事項與電子回簽</div>' +
+      data.approvals.map((it, i) => '<div class="approval-card-row">' +
+        '<div class="approval-img-box">'+(it.imageDataUrl ? '<img src="'+it.imageDataUrl+'" />' : '無附圖')+'</div>' +
+        '<div class="approval-desc-box"><strong>'+(i+1)+'. '+esc(it.title||"確認項目")+'</strong><div style="margin-top:4px;white-space:pre-line;">'+esc(it.detail)+'</div></div>' +
+        '<div class="approval-sign-box"><div>'+(it.signatureDataUrl ? '<img class="sig-preview-img" src="'+it.signatureDataUrl+'" />' : '<div style="height:54px;border-bottom:1px dashed #94a3b8;"></div>') +
+        '<div style="font-size:11px;margin-top:4px;">簽署人：'+esc(it.signerName||"")+'<br>日期：'+esc(fmtDot(it.signedDate)||"")+'</div></div>' +
+        '<button class="no-print" style="margin-top:6px;" onclick="openM(\''+it.id+'\')">電子回簽及日期</button></div></div>').join("") + '</div>';
+  }
+
+  document.getElementById("app").innerHTML =
+    '<div class="hero-header"><div><span style="font-size:10px;letter-spacing:1.4px;color:#cbd5e1;display:block;">YUAN DESIGN・CONSTRUCTION WEEKLY REPORT</span><strong style="font-size:16px;">円空間設計 '+esc(titleStr)+'</strong></div><div style="font-size:12px;">製表日期：'+esc(fmtDot(data.reportDate))+'</div></div>' +
+    '<div class="primary-info-band"><div><div style="font-size:14px;font-weight:700;color:#1b365d;margin-bottom:4px;">'+esc(titleStr)+'</div><div style="font-size:11.5px;color:#52606d;"><strong>施工地址：</strong>'+esc(data.address||"—")+' ｜ <strong>業主：</strong>'+esc(data.clientName||"—")+'（'+esc(data.clientContact||"—")+'）</div><div style="font-size:11.5px;color:#52606d;margin-top:3px;"><strong>開工日：</strong>'+esc(fmtDot(data.startDate)||"—")+' ｜ <strong>合約交屋日：</strong>'+esc(fmtDot(data.completionDate)||"—")+'</div></div>' +
+    '<div class="kpi-row"><div class="kpi-card"><span style="font-size:10.5px;color:#7b8794;display:block;">合約天數</span><strong style="font-size:13.5px;">'+(cD!==null?cD+" 天":"—")+'</strong></div><div class="kpi-card"><span style="font-size:10.5px;color:#7b8794;display:block;">目前施工</span><strong style="font-size:13.5px;">'+(eD!==null?Math.max(0,eD)+" 天":"—")+'</strong></div><div class="kpi-card"><span style="font-size:10.5px;color:#7b8794;display:block;">剩餘天數</span><strong style="font-size:13.5px;">'+(rD!==null?rD+" 天":"—")+'</strong></div></div></div>' +
+    '<div class="secondary-info-band"><div style="margin-bottom:6px;"><strong>案號：</strong>'+esc(data.caseNo||"—")+' ｜ <strong>填表人：</strong>'+esc(data.reporter||"—")+' ｜ <strong>設計師：</strong>'+esc(data.designer||"—")+' ｜ <strong>監工／電話：</strong>'+esc(sup||"—")+'</div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;"><div><strong>請款：</strong>一期 '+esc(data.pay1||"—")+'／二期 '+esc(data.pay2||"—")+'／三期 '+esc(data.pay3||"—")+'／四期 '+esc(data.pay4||"—")+'／五期 '+esc(data.pay5||"—")+'</div><div><strong>追減：</strong>一期 '+esc(data.change1||"—")+'／二期 '+esc(data.change2||"—")+'／三期 '+esc(data.change3||"—")+'／尾款 '+esc(data.changeFinal||"—")+'</div></div></div>' +
+    '<table class="sheet-table"><thead><tr class="week-header-row"><th style="width:11%;">日期</th><th style="width:21%;">今日工作重點</th><th style="width:68%;">施工照片紀錄（固定 4 欄・直橫式完整呈現）與備註</th></tr></thead><tbody>'+daysHtml+'</tbody></table>' +
+    apprHtml;
+}
+
+const pad = document.getElementById("pad"), ctx = pad.getContext("2d");
+ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#111827";
+function pos(e){ const r=pad.getBoundingClientRect(), cx=e.touches?e.touches[0].clientX:e.clientX, cy=e.touches?e.touches[0].clientY:e.clientY; return {x:(cx-r.left)*(pad.width/r.width), y:(cy-r.top)*(pad.height/r.height)}; }
+pad.addEventListener("mousedown",e=>{drawing=true;stroked=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+pad.addEventListener("mousemove",e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+window.addEventListener("mouseup",()=>drawing=false);
+pad.addEventListener("touchstart",e=>{e.preventDefault();drawing=true;stroked=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);},{passive:false});
+pad.addEventListener("touchmove",e=>{e.preventDefault();if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();},{passive:false});
+window.addEventListener("touchend",()=>drawing=false);
+
+function openM(id){
+  curId=id; const it=data.approvals.find(x=>x.id===id);
+  document.getElementById("mName").value = it.signerName || data.clientName || "";
+  document.getElementById("mDate").value = it.signedDate || new Date().toISOString().slice(0,10);
+  ctx.clearRect(0,0,pad.width,pad.height); stroked=false;
+  document.getElementById("modal").classList.add("open");
+}
+function closeM(){ document.getElementById("modal").classList.remove("open"); curId=null; }
+function clearPad(){ ctx.clearRect(0,0,pad.width,pad.height); stroked=false; }
+function saveM(){
+  if(!curId) return;
+  if(!stroked){ alert("請先簽名"); return; }
+  const it=data.approvals.find(x=>x.id===curId);
+  it.signerName = document.getElementById("mName").value.trim() || "業主";
+  it.signedDate = document.getElementById("mDate").value;
+  it.signatureDataUrl = pad.toDataURL("image/png");
+  it.confirmed = true;
+  closeM(); render();
+}
+function saveSignedHtml(){
+  const html = "<!DOCTYPE html>\\n" + document.documentElement.outerHTML;
+  const b = new Blob([html], {type:"text/html;charset=utf-8"});
+  const u = URL.createObjectURL(b);
+  const a = document.createElement("a");
+  a.href = u;
+  a.download = (data.projectName || "工程週報") + "_已回簽.html";
+  a.click();
+  URL.revokeObjectURL(u);
+}
+render();
+<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([clientDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function renderAll() {
+      renderDaysEditor();
+      renderApprovalsEditor();
+      renderPreview();
+    }
+
+    loadLocalState();
+    syncInputsFromState();
+    initCanvasEvents();
+    renderAll();
+  </script>
+</body>
+</html>
